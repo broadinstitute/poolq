@@ -295,13 +295,14 @@ within the read; as with the fixed location policy, you may also give a barcode 
 To use the prefix policy for a DNA prefix `s`, specify `PREFIX:s`. For example, a common DNA prefix
 is `CACCG`, which is specified `PREFIX:CACCG`. To indicate that the prefix should only be located
 beginning at the 12th base of the read, specify `PREFIX:CACCG@11`. To indicate that the prefix must
-start before the 20th base of the read, specify `PREFIX:CACCG@-19` (this means that the prefix
-sequence may begin at position 19 but not 20). These two parameters may be specified in conjunction:
-`PREFIX:CACCG@11-19`. You can optionally specify how many bases to read as the barcode (sometimes
-reads are too short to contain a full barcode). The length `n` is specified by adding `:n` to the
-end of the policy; so the policy for finding a 6-base barcode twelve bases into the read is
-specified as `PREFIX@11-19:6`. If you do not specify a length, PoolQ will choose the length based on
-the length of barcodes found in the corresponding reference file.
+begin no later than the 20th base of the read, specify `PREFIX:CACCG@-19` (this means that the
+prefix sequence may begin at position 19 but not 20). These two parameters may be specified in
+conjunction: `PREFIX:CACCG@11-19`. You can optionally specify how many bases to read as the barcode
+(sometimes reads are too short to contain a full barcode). The length `n` is specified by adding
+`:n` to the end of the policy; so the policy for finding a 6-base barcode after a `CACCG` prefix
+that begins between positions 11 and 19 is specified as `PREFIX:CACCG@11-19:6`. If you do not
+specify a length, PoolQ will choose the length based on the length of barcodes found in the
+corresponding reference file.
 
 #### Template
 
@@ -334,11 +335,11 @@ To indicate that PoolQ should search for barcodes using a template `t`, specify 
 example, to use the template `caccgNNNNctcnnnNNNNa`, give `TEMPLATE:caccgNNNNctcnnnNNNNa`. As with
 the search prefix policy, it is possible to limit where PoolQ searches within each read for template
 matches. To indicate that the template should only be located beginning at the 12th base of the
-read, specify `TEMPLATE:caccgNNNNctcnnnNNNNa@11`. To indicate that the prefix must start before the
-20th base of the read, specify `TEMPLATE:caccgNNNNctcnnnNNNNa@-19`. These two parameters may also be
-specified in conjunction: `TEMPLATE:caccgNNNNctcnnnNNNNa@11-19`. Unlike with the fixed-location and
-prefix search policies, you cannot limit the length of the matched barcode. The length of the
-barcodes in the reference file must match the length of extracted barcode _exactly_.
+read, specify `TEMPLATE:caccgNNNNctcnnnNNNNa@11`. To indicate that the template must begin no later
+than the 20th base of the read, specify `TEMPLATE:caccgNNNNctcnnnNNNNa@-19`. These two parameters
+may also be specified in conjunction: `TEMPLATE:caccgNNNNctcnnnNNNNa@11-19`. Unlike with the
+fixed-location and prefix search policies, you cannot limit the length of the matched barcode. The
+length of the barcodes in the reference file must match the length of extracted barcode _exactly_.
 
 #### Row Barcode Policy
 

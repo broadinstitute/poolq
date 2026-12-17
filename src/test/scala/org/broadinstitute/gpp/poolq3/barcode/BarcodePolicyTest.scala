@@ -23,6 +23,7 @@ class BarcodePolicyTest extends FunSuite:
   }
 
   test("known prefix barcode policy") {
+    assertEquals(BarcodePolicy("PREFIX:CACCG", 20.some, false), IndexOfKnownPrefixPolicy("CACCG", 20))
     assertEquals(BarcodePolicy("PREFIX:CACCG@7", 20.some, false), IndexOfKnownPrefixPolicy("CACCG", 20, Some(7)))
     assertEquals(
       BarcodePolicy("PREFIX:CACCG@7-9", 20.some, false),
@@ -32,6 +33,10 @@ class BarcodePolicyTest extends FunSuite:
 
     // a length may be provided as part of the policy
     assertEquals(BarcodePolicy("PREFIX:CACCG@7:20", None, false), IndexOfKnownPrefixPolicy("CACCG", 20, Some(7)))
+    assertEquals(BarcodePolicy("PREFIX:CACCG:20", None, false), IndexOfKnownPrefixPolicy("CACCG", 20))
+
+    // if a length is not part of the policy string, it must be provided
+    intercept[IllegalArgumentException](BarcodePolicy("PREFIX:CACCG", None, false))
   }
 
   test("specify a shorter length with a fixed policy") {
