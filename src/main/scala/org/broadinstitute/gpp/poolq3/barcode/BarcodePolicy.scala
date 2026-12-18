@@ -110,12 +110,12 @@ final case class KmpKnownPrefixPolicy(
 end KmpKnownPrefixPolicy
 
 object KnownPrefixPolicy:
-  // matches a DNA prefix followed by a colon, then a numerical search range (1 number or 2 numbers separated by a dash)
-  // followed by an optional colon a length
+  // matches a DNA prefix, an optional search range after `@` (1 number or 2 numbers separated by a dash), then a colon
+  // and a length
   val PrefixRangeLengthRe: Regex = """^([ACGT]+)(?:@(\d+)?(-\d+)?)?:(\d+)$""".r
 
-  // matches a DNA prefix followed by a colon, then a numerical search range (1 number or 2 numbers separated by a dash)
-  val PrefixRangeRe: Regex = """^([ACGT]+)(?:@(\d+)?(-\d+)?)$""".r
+  // matches a DNA prefix and an optional search range after `@` (1 number or 2 numbers separated by a dash)
+  val PrefixRangeRe: Regex = """^([ACGT]+)(?:@(\d+)?(-\d+)?)?$""".r
 
   def apply(s: String, refBarcodeLength: Option[Int]): KnownPrefixPolicy =
     (refBarcodeLength, s) match

@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.14.2
+
+### Bugfixes
+
+* Accept a prefix barcode policy with no search range or length, such as `PREFIX:CACCG`, as the manual describes; PoolQ rejected it at startup with "Incomprehensible known prefix barcode policy"
+
+### Improvements
+
+* Manual: the prefix policy's length example now includes the prefix sequence (`PREFIX:CACCG@11-19:6`), and the end of a prefix or template search range is described as the last position where the match may begin
+
 ## 3.14.1
 
 ### Improvements
