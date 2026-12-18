@@ -88,8 +88,20 @@ For large features, you may also need to add system tests. For examples, see the
 ### Write documentation
 
 For public methods, we recommend you write [scaladoc](https://docs.scala-lang.org/style/scaladoc.html). For user-facing
-features, you must also add documentation to the [MANUAL.md](docs/MANUAL.md) file. We will take care of updating the
-[CHANGELOG.md](docs/CHANGELOG.md) but please consider suggesting a short change description.
+features, you must also add documentation to the [MANUAL.md](docs/MANUAL.md) file.
+
+PoolQ's release is a GitHub Actions workflow that we start when we're ready, and it releases whatever is on `main`.
+The next version is the one in `version.sbt`, without `-SNAPSHOT`. The pull request template asks two questions,
+and each answer decides a file that has to be ready:
+
+- **User-facing:** a pull request that changes anything users see (results, options, messages or behavior) adds a
+  short entry to [CHANGELOG.md](CHANGELOG.md), under the next version's heading (add the heading if it isn't there
+  yet), in its "Bugfixes" or "Improvements" section.
+- **Triggers a release:** a pull request we'll release as soon as it merges also updates
+  [MANUAL.md](docs/MANUAL.md): the version number and the "last updated" date in the line under the title (the date
+  is written month/day/year, such as 10/5/2026). The version also appears in the installation and usage examples.
+  Usually that's the whole change to the manual. If you don't know whether your pull request triggers a release,
+  leave it for us to answer.
 
 ### Submit pull request
 
