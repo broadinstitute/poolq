@@ -11,7 +11,7 @@ inThisBuild(
 
 lazy val versions = new {
   val betterFiles = "3.9.2"
-  val catsEffect3 = "3.7.1"
+  val catsEffect3 = "3.7.2"
   val cats = "2.13.0"
   val commonsIo = "2.22.0"
   val commonsText = "1.15.0"
@@ -19,7 +19,7 @@ lazy val versions = new {
   val fastutil = "8.5.19"
   val fs2 = "3.16.0"
   val log4s = "1.10.0"
-  val logback = "1.6.9"
+  val logback = "1.6.10"
   val munit = "1.3.0"
   val munitCatsEffect3 = "2.2.1"
   val munitScalaCheck = "1.3.1"
